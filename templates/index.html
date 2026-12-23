@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S3 File Upload</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+        .box { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+        h2 { margin-top: 0; font-size: 1.1rem; }
+        ul { max-height: 300px; overflow-y: auto; padding-left: 20px; margin: 0; }
+        li { padding: 4px 0; overflow-wrap: anywhere; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <div class="box">
+        <h2>Upload files</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="files" multiple required>
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Files in the bucket</h2>
+        <ul>
+            {% for name in files %}
+                <li><a href="{% url 'open_file' %}?key={{ name|urlencode:'' }}" target="_blank">{{ name }}</a></li>
+            {% empty %}
+                <li>No files to show.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
